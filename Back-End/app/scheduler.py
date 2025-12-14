@@ -1,7 +1,8 @@
 from datetime import datetime, date, time, timedelta
 from sqlalchemy.orm import Session
 from sqlalchemy import and_, or_
-from app.models import Case, Judge, JudgeSchedule, Hearing, CaseComplexity, CaseStatus
+from app.models import Case, Judge, JudgeSchedule, Hearing
+from app.enums import CaseComplexity, CaseStatus
 from typing import Optional, Tuple, List
 import random
 

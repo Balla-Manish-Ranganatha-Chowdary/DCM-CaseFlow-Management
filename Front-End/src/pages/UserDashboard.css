@@ -72,6 +72,15 @@
     color: white;
 }
 
+.action-card.class-actions {
+    border-left-color: #9b59b6;
+}
+
+.action-card.class-actions:hover {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+    color: white;
+}
+
 .card-icon {
     font-size: 3rem;
     margin-bottom: 15px;

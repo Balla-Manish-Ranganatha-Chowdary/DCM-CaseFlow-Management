@@ -2,20 +2,7 @@ from sqlalchemy import Column, Integer, String, DateTime, Text, Enum, ForeignKey
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from app.database import Base
-import enum
-
-class CaseComplexity(str, enum.Enum):
-    SIMPLE = "simple"
-    MODERATE = "moderate"
-    COMPLEX = "complex"
-    HIGHLY_COMPLEX = "highly_complex"
-
-class CaseStatus(str, enum.Enum):
-    PENDING = "pending"
-    SCHEDULED = "scheduled"
-    IN_PROGRESS = "in_progress"
-    COMPLETED = "completed"
-    ADJOURNED = "adjourned"
+from app.enums import CaseComplexity, CaseStatus
 
 class User(Base):
     __tablename__ = "users"
@@ -27,6 +14,8 @@ class User(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     
     cases = relationship("Case", back_populates="user")
+    created_class_actions = relationship("ClassAction", back_populates="creator")
+    class_action_memberships = relationship("ClassActionMember", back_populates="user")
 
 class Judge(Base):
     __tablename__ = "judges"
@@ -56,8 +45,8 @@ class Case(Base):
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=False)
     sections = Column(Text, nullable=True)  # Comma-separated legal sections
-    complexity = Column(Enum(CaseComplexity), nullable=False)
-    status = Column(Enum(CaseStatus), default=CaseStatus.PENDING)
+    complexity = Column(Enum(CaseComplexity, values_callable=lambda x: [e.value for e in x]), nullable=False)
+    status = Column(Enum(CaseStatus, values_callable=lambda x: [e.value for e in x]), default=CaseStatus.PENDING)
     priority_score = Column(Integer, default=0)
     
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
@@ -114,3 +103,59 @@ class JudgeSchedule(Base):
         indexes = [
             {"fields": ["judge_id", "date"], "unique": False}
         ]
+
+
+class ClassAction(Base):
+    """Class Action Lawsuit - Multiple users can join"""
+    __tablename__ = "class_actions"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    case_number = Column(String(50), unique=True, index=True, nullable=False)
+    title = Column(String(200), nullable=False)
+    description = Column(Text, nullable=False)
+    sections = Column(Text, nullable=True)  # Legal sections involved
+    complexity = Column(Enum(CaseComplexity, values_callable=lambda x: [e.value for e in x]), nullable=False)
+    status = Column(Enum(CaseStatus, values_callable=lambda x: [e.value for e in x]), default=CaseStatus.PENDING)
+    
+    # Creator information
+    creator_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    
+    # Case details
+    judge_id = Column(Integer, ForeignKey("judges.id"), nullable=True)
+    filed_at = Column(DateTime(timezone=True), server_default=func.now())
+    scheduled_date = Column(Date, nullable=True)
+    scheduled_time = Column(Time, nullable=True)
+    
+    # Class action specific
+    member_count = Column(Integer, default=1)  # Starts with creator
+    is_open = Column(Boolean, default=True)  # Can new members join?
+    
+    # Judgment
+    judgment = Column(Text, nullable=True)
+    judgment_date = Column(DateTime(timezone=True), nullable=True)
+    closed_at = Column(DateTime(timezone=True), nullable=True)
+    
+    creator = relationship("User", back_populates="created_class_actions")
+    judge = relationship("Judge")
+    members = relationship("ClassActionMember", back_populates="class_action")
+
+
+class ClassActionMember(Base):
+    """Members who joined a class action lawsuit"""
+    __tablename__ = "class_action_members"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    class_action_id = Column(Integer, ForeignKey("class_actions.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    
+    # Member's supporting document
+    document_path = Column(String(500), nullable=True)
+    document_filename = Column(String(200), nullable=True)
+    
+    # Additional details from member
+    statement = Column(Text, nullable=True)  # Member's statement/reason for joining
+    
+    joined_at = Column(DateTime(timezone=True), server_default=func.now())
+    
+    class_action = relationship("ClassAction", back_populates="members")
+    user = relationship("User", back_populates="class_action_memberships")

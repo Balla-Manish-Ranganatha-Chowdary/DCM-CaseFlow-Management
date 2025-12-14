@@ -1,0 +1,74 @@
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                    FIX "INVALID CREDENTIALS" ERROR                         ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+   STEP 1: Make sure XAMPP MySQL is running
+   ┌────────────────────────────────────────┐
+   │  Open XAMPP Control Panel              │
+   │  Click "Start" next to MySQL           │
+   │  Wait for green indicator              │
+   └────────────────────────────────────────┘
+
+
+   STEP 2: Double-click this file
+   ┌────────────────────────────────────────┐
+   │  RUN_ME_TO_FIX_LOGIN.bat               │
+   └────────────────────────────────────────┘
+
+
+   STEP 3: Wait for it to complete
+   ┌────────────────────────────────────────┐
+   │  You should see green checkmarks ✅    │
+   │  for all users, judges, and admins     │
+   └────────────────────────────────────────┘
+
+
+   STEP 4: Start the backend
+   ┌────────────────────────────────────────┐
+   │  In the same window, run:              │
+   │  uvicorn main:app --reload             │
+   └────────────────────────────────────────┘
+
+
+   STEP 5: Test login
+   ┌────────────────────────────────────────┐
+   │  Open browser:                         │
+   │  http://127.0.0.1:8000/docs            │
+   │                                        │
+   │  Try logging in with:                  │
+   │  rasesh@example.com / rasesh@2004      │
+   └────────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         THAT'S IT! YOU'RE DONE!                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+   All login credentials:
+   ─────────────────────────────────────────
+
+   👤 USERS:
+      • rasesh@example.com / rasesh@2004
+      • samarth@example.com / samarth@2004
+      • bully@example.com / bully@2004
+
+   ⚖️  JUDGES:
+      • manish@example.com / manish@2004
+      • vade@example.com / vade@2004
+      • venki@example.com / venki@2004
+
+   🔐 ADMINS:
+      • ruthvik@example.com / ruthvik@2004
+      • mahesh@example.com / mahesh@2004
+      • vimal@example.com / vimal@2004
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║  Need more help? Read: LOGIN_FIX_GUIDE.md                                  ║
+╚════════════════════════════════════════════════════════════════════════════╝
+

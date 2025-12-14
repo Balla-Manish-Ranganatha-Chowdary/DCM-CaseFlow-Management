@@ -13,6 +13,9 @@ export function UserFileCasePage() {
     })
     const [document, setDocument] = useState(null)
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [isAnalyzing, setIsAnalyzing] = useState(false)
+    const [extractedSections, setExtractedSections] = useState([])
+    const [showExtracted, setShowExtracted] = useState(false)
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -29,8 +32,49 @@ export function UserFileCasePage() {
         })
     }
 
-    const handleFileChange = (e) => {
-        setDocument(e.target.files[0])
+    const handleFileChange = async (e) => {
+        const file = e.target.files[0]
+        setDocument(file)
+        
+        // Auto-analyze PDF files
+        if (file && file.name.toLowerCase().endsWith('.pdf')) {
+            await analyzePDF(file)
+        } else {
+            setExtractedSections([])
+            setShowExtracted(false)
+        }
+    }
+
+    const analyzePDF = async (file) => {
+        setIsAnalyzing(true)
+        try {
+            const formDataToSend = new FormData()
+            formDataToSend.append('document', file)
+            formDataToSend.append('description', formData.description)
+
+            const response = await fetch('http://localhost:8000/api/cases/analyze-document', {
+                method: 'POST',
+                body: formDataToSend
+            })
+
+            if (response.ok) {
+                const result = await response.json()
+                setExtractedSections(result.extracted_sections)
+                setShowExtracted(true)
+                // Auto-fill sections field with formatted sections
+                setFormData({
+                    ...formData,
+                    sections: result.formatted_sections
+                })
+                alert(`✅ RAG Agent Analysis Complete!\n\nExtracted ${result.sections_count} legal sections:\n${result.extracted_sections.join(', ')}\n\nCalculated Complexity: ${result.calculated_complexity}`)
+            } else {
+                console.error('Failed to analyze PDF')
+            }
+        } catch (error) {
+            console.error('Error analyzing PDF:', error)
+        } finally {
+            setIsAnalyzing(false)
+        }
     }
 
     const handleSubmit = async (e) => {
@@ -111,31 +155,52 @@ export function UserFileCasePage() {
                             </div>
 
                             <div className="form-group">
-                                <label htmlFor="sections">Legal Sections Involved *</label>
+                                <label htmlFor="document">📄 Upload Case Document (PDF) *</label>
+                                <input
+                                    type="file"
+                                    id="document"
+                                    onChange={handleFileChange}
+                                    accept=".pdf"
+                                    required
+                                />
+                                <small className="file-help">
+                                    🤖 <strong>RAG Agent Enabled:</strong> Upload a PDF and we'll automatically extract legal sections and calculate complexity!
+                                </small>
+                                {isAnalyzing && (
+                                    <div className="analyzing-indicator">
+                                        <span className="spinner"></span> Analyzing PDF with RAG Agent...
+                                    </div>
+                                )}
+                            </div>
+
+                            {showExtracted && extractedSections.length > 0 && (
+                                <div className="extracted-sections-display">
+                                    <h4>✅ Auto-Extracted Legal Sections ({extractedSections.length})</h4>
+                                    <div className="sections-tags">
+                                        {extractedSections.map((section, index) => (
+                                            <span key={index} className="section-tag">
+                                                Section {section}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="form-group">
+                                <label htmlFor="sections">Legal Sections (Auto-filled by RAG Agent)</label>
                                 <input
                                     type="text"
                                     id="sections"
                                     name="sections"
                                     value={formData.sections}
                                     onChange={handleInputChange}
-                                    required
-                                    placeholder="e.g., Section 420, Section 120B, Section 34"
+                                    placeholder="Sections will be auto-extracted from PDF..."
+                                    readOnly={showExtracted}
                                 />
                                 <small className="file-help">
-                                    Enter sections separated by commas (e.g., Section 420, Section 120B)
-                                </small>
-                            </div>
-
-                            <div className="form-group">
-                                <label htmlFor="document">Supporting Documents (Optional)</label>
-                                <input
-                                    type="file"
-                                    id="document"
-                                    onChange={handleFileChange}
-                                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                                />
-                                <small className="file-help">
-                                    Accepted formats: PDF, DOC, DOCX, JPG, PNG (Max 10MB)
+                                    {showExtracted 
+                                        ? '✅ Sections automatically extracted from your PDF document' 
+                                        : 'Upload a PDF to auto-extract sections, or enter manually'}
                                 </small>
                             </div>
                         </div>

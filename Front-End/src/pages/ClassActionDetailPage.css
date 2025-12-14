@@ -1,0 +1,364 @@
+.class-action-detail-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.loading-container {
+    text-align: center;
+    padding: 3rem;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.detail-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    transition: background 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.detail-header {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.detail-header h1 {
+    font-size: 2rem;
+    color: #333;
+    margin: 0 0 0.5rem 0;
+}
+
+.case-number {
+    color: #666;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.header-badges {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    color: white;
+    font-weight: 500;
+}
+
+.status-badge.pending { background: #ffa500; }
+.status-badge.scheduled { background: #2196f3; }
+.status-badge.in_progress { background: #9c27b0; }
+.status-badge.completed { background: #4caf50; }
+.status-badge.cancelled { background: #f44336; }
+
+.open-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    background: #4caf50;
+    color: white;
+    font-weight: 500;
+}
+
+.closed-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    background: #999;
+    color: white;
+    font-weight: 500;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.section h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.section p {
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.member-card {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 1rem;
+    border-left: 3px solid #667eea;
+}
+
+.member-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.member-info strong {
+    color: #333;
+}
+
+.creator-tag {
+    background: #ffd700;
+    color: #333;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.member-statement {
+    color: #555;
+    margin: 0.5rem 0;
+    font-style: italic;
+}
+
+.member-document {
+    color: #667eea;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+}
+
+.member-date {
+    color: #999;
+    font-size: 0.85rem;
+    margin: 0.5rem 0 0 0;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-card, .actions-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.info-card h3 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item .label {
+    color: #666;
+    font-weight: 500;
+}
+
+.info-item .value {
+    color: #333;
+    font-weight: 600;
+}
+
+.join-btn, .close-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.join-btn {
+    background: #667eea;
+    color: white;
+}
+
+.join-btn:hover {
+    background: #5568d3;
+}
+
+.close-btn {
+    background: #f44336;
+    color: white;
+}
+
+.close-btn:hover {
+    background: #d32f2f;
+}
+
+.member-status {
+    text-align: center;
+    padding: 1rem;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.creator-info {
+    text-align: center;
+    padding: 1rem;
+    background: #fff3e0;
+    color: #e65100;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.form-group textarea,
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-group textarea:focus,
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.modal-actions .cancel-btn,
+.modal-actions .submit-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.modal-actions .cancel-btn {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.modal-actions .cancel-btn:hover:not(:disabled) {
+    background: #e0e0e0;
+}
+
+.modal-actions .submit-btn {
+    background: #667eea;
+    color: white;
+}
+
+.modal-actions .submit-btn:hover:not(:disabled) {
+    background: #5568d3;
+}
+
+.modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .detail-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

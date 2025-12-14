@@ -63,6 +63,12 @@ export function UserDashboard() {
                             <h3>Check Status</h3>
                             <p>View all your cases and their current status</p>
                         </Link>
+
+                        <Link to="/class-actions" className="action-card class-actions">
+                            <div className="card-icon">👥</div>
+                            <h3>Class Actions</h3>
+                            <p>Join or create class action lawsuits with others</p>
+                        </Link>
                     </div>
 
                     <div className="recent-cases-section">

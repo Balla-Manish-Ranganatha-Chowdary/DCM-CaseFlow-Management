@@ -1,20 +1,7 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime, date, time
 from typing import Optional, List
-from enum import Enum
-
-class CaseComplexity(str, Enum):
-    SIMPLE = "simple"
-    MODERATE = "moderate"
-    COMPLEX = "complex"
-    HIGHLY_COMPLEX = "highly_complex"
-
-class CaseStatus(str, Enum):
-    PENDING = "pending"
-    SCHEDULED = "scheduled"
-    IN_PROGRESS = "in_progress"
-    COMPLETED = "completed"
-    ADJOURNED = "adjourned"
+from app.enums import CaseComplexity, CaseStatus
 
 class UserBase(BaseModel):
     username: str
@@ -143,3 +130,53 @@ class ScheduleHearingResponse(BaseModel):
     message: str
     hearing: HearingResponse
     case: CaseResponse
+
+
+# Class Action Schemas
+class ClassActionCreate(BaseModel):
+    title: str
+    description: str
+    sections: Optional[str] = None
+    complexity: Optional[CaseComplexity] = None
+
+class ClassActionResponse(BaseModel):
+    id: int
+    case_number: str
+    title: str
+    description: str
+    sections: Optional[str]
+    complexity: CaseComplexity
+    status: CaseStatus
+    creator_id: int
+    judge_id: Optional[int]
+    filed_at: datetime
+    scheduled_date: Optional[date]
+    scheduled_time: Optional[time]
+    member_count: int
+    is_open: bool
+    judgment: Optional[str]
+    judgment_date: Optional[datetime]
+    closed_at: Optional[datetime]
+    
+    class Config:
+        from_attributes = True
+
+class ClassActionMemberResponse(BaseModel):
+    id: int
+    class_action_id: int
+    user_id: int
+    document_filename: Optional[str]
+    statement: Optional[str]
+    joined_at: datetime
+    
+    class Config:
+        from_attributes = True
+
+class ClassActionWithMembers(ClassActionResponse):
+    members: List[ClassActionMemberResponse] = []
+    
+    class Config:
+        from_attributes = True
+
+class JoinClassActionRequest(BaseModel):
+    statement: Optional[str] = None

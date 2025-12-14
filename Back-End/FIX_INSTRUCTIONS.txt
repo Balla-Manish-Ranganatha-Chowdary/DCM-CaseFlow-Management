@@ -1,0 +1,97 @@
+================================================================================
+QUICK FIX FOR LOGIN ISSUES
+================================================================================
+
+ERRORS YOU MIGHT BE SEEING:
+  • (1049, "Unknown database 'management'")
+  • "Invalid credentials" when trying to login
+
+WHAT I FIXED:
+  ✅ Changed database name from 'management' to 'case_management' in .env
+  ✅ Created scripts to fix password hashes
+  ✅ Created test script to verify credentials work
+
+================================================================================
+SOLUTION - FOLLOW THESE STEPS:
+================================================================================
+
+STEP 1: Make sure XAMPP MySQL is running
+  - Open XAMPP Control Panel
+  - Click "Start" next to MySQL (should turn green)
+
+STEP 2: Create the database (Choose ONE method)
+
+  METHOD A - Using Python (Easiest):
+    cd Back-End
+    venv\Scripts\activate
+    python create_database.py
+
+  METHOD B - Using phpMyAdmin (Recommended):
+    1. Open XAMPP Control Panel
+    2. Click "Admin" next to MySQL
+    3. Click "Import" tab
+    4. Choose file: Back-End/database_schema.sql
+    5. Click "Go"
+    Done!
+
+  METHOD C - Using MySQL Command:
+    cd Back-End
+    mysql -u root -p < database_schema.sql
+    (Press Enter if no password)
+
+STEP 3: Fix the passwords (IMPORTANT!)
+  cd Back-End
+  venv\Scripts\activate
+  python fix_passwords.py
+
+  OR simply run:
+  fix_login.bat
+
+STEP 4: Test credentials (Optional but recommended)
+  python test_credentials.py
+
+STEP 5: Start the backend
+  uvicorn main:app --reload
+
+STEP 6: Test login
+  Open browser: http://127.0.0.1:8000/docs
+  Try logging in with any of the credentials below
+
+================================================================================
+IF YOU STILL GET ERRORS:
+================================================================================
+
+1. Check XAMPP MySQL is running (green light)
+2. Verify database exists:
+   - Open phpMyAdmin
+   - Look for "case_management" in left sidebar
+3. Check .env file has:
+   DATABASE_URL=mysql+pymysql://root:@localhost:3306/case_management
+
+================================================================================
+LOGIN CREDENTIALS (after setup):
+================================================================================
+
+Users:
+  • rasesh@example.com / rasesh@2004
+  • samarth@example.com / samarth@2004
+  • bully@example.com / bully@2004
+
+Judges:
+  • manish@example.com / manish@2004
+  • vade@example.com / vade@2004
+  • venki@example.com / venki@2004
+
+Admins:
+  • ruthvik@example.com / ruthvik@2004
+  • mahesh@example.com / mahesh@2004
+  • vimal@example.com / vimal@2004
+
+================================================================================
+NEED MORE HELP?
+================================================================================
+
+Read: QUICK_FIX.md for detailed instructions
+Or run: setup_all.bat for automated setup
+
+================================================================================

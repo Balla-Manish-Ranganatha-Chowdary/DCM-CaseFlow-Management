@@ -1,0 +1,52 @@
+================================================================================
+                    HOW TO RESTART THE BACKEND SERVER
+================================================================================
+
+The case filing fix has been applied, but you need to RESTART the server
+for the changes to take effect.
+
+================================================================================
+                         STEP-BY-STEP INSTRUCTIONS
+================================================================================
+
+STEP 1: Stop the current server
+  - Go to the terminal where uvicorn is running
+  - Press: Ctrl + C
+  - Wait for it to stop completely
+
+STEP 2: Restart the server
+  cd Back-End
+  .\venv\Scripts\Activate.ps1
+  uvicorn main:app --reload
+
+STEP 3: Test case filing
+  - Go to your frontend
+  - Try filing a case with any sections
+  - It should work now!
+
+================================================================================
+                         WHY YOU NEED TO RESTART
+================================================================================
+
+The --reload flag doesn't always catch enum import changes.
+A full restart ensures all modules are reloaded with the correct enum types.
+
+================================================================================
+                         WHAT WAS FIXED
+================================================================================
+
+✅ calculate_complexity_from_sections() now returns CaseComplexity enum
+✅ Proper import added: from app.models import CaseComplexity
+✅ All complexity values are now proper enum members
+✅ Database will accept the values without errors
+
+================================================================================
+                         VERIFICATION
+================================================================================
+
+After restarting, you should see in the terminal:
+  DEBUG: Calculated complexity: CaseComplexity.SIMPLE, type: <enum 'CaseComplexity'>, value: simple
+
+This confirms the fix is working!
+
+================================================================================

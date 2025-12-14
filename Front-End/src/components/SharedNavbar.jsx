@@ -16,7 +16,8 @@ export function SharedNavbar({ role, username }) {
                 return [
                     { path: '/user-dashboard', label: 'Dashboard' },
                     { path: '/user-file-case', label: 'File Case' },
-                    { path: '/user-check-status', label: 'Check Status' }
+                    { path: '/user-check-status', label: 'Check Status' },
+                    { path: '/class-actions', label: 'Class Actions' }
                 ]
             case 'judge':
                 return [

@@ -2,7 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy import func, and_
 from app.database import get_db
-from app.models import Admin, Case, User, Judge, CaseStatus
+from app.models import Admin, Case, User, Judge
+from app.enums import CaseStatus
 from app.schemas import AdminCreate, AdminResponse, AdminAnalytics, CaseResponse, CaseUpdate, UserResponse, JudgeResponse
 from app.auth import get_password_hash
 from datetime import datetime

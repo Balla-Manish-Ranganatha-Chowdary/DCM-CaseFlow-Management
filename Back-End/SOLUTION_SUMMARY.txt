@@ -1,0 +1,92 @@
+================================================================================
+                    SOLUTION FOR YOUR LOGIN ISSUES
+================================================================================
+
+PROBLEM: "Invalid credentials" when trying to login
+
+ROOT CAUSE: Password hashes in database don't match bcrypt expectations
+
+================================================================================
+                         QUICK FIX (DO THIS NOW)
+================================================================================
+
+1. Open Command Prompt
+2. Navigate to Back-End folder:
+   cd Back-End
+
+3. Run this file:
+   RUN_ME_TO_FIX_LOGIN.bat
+
+4. Wait for it to complete
+
+5. Start backend:
+   uvicorn main:app --reload
+
+6. Test login at: http://127.0.0.1:8000/docs
+
+================================================================================
+                         WHAT I CREATED FOR YOU
+================================================================================
+
+✅ Fixed .env file - Changed database name to 'case_management'
+✅ Created fix_passwords.py - Regenerates all password hashes correctly
+✅ Created test_credentials.py - Tests all login credentials
+✅ Created RUN_ME_TO_FIX_LOGIN.bat - One-click fix
+✅ Created fix_login.bat - Alternative fix script
+✅ Created create_database.py - Creates database if missing
+✅ Created LOGIN_FIX_GUIDE.md - Detailed troubleshooting guide
+
+================================================================================
+                         LOGIN CREDENTIALS
+================================================================================
+
+After running the fix, use these credentials:
+
+USERS:
+  rasesh@example.com / rasesh@2004
+  samarth@example.com / samarth@2004
+  bully@example.com / bully@2004
+
+JUDGES:
+  manish@example.com / manish@2004
+  vade@example.com / vade@2004
+  venki@example.com / venki@2004
+
+ADMINS:
+  ruthvik@example.com / ruthvik@2004
+  mahesh@example.com / mahesh@2004
+  vimal@example.com / vimal@2004
+
+================================================================================
+                         VERIFICATION STEPS
+================================================================================
+
+After running RUN_ME_TO_FIX_LOGIN.bat, you should see:
+
+✅ Updated rasesh (rasesh@example.com) - Password verified!
+✅ Updated samarth (samarth@example.com) - Password verified!
+... (and so on for all users)
+
+Then:
+✅ rasesh@example.com - Login works!
+✅ manish@example.com - Login works!
+... (and so on for all accounts)
+
+If you see all green checkmarks, you're good to go!
+
+================================================================================
+                         STILL HAVING ISSUES?
+================================================================================
+
+1. Make sure XAMPP MySQL is running (green in XAMPP Control Panel)
+
+2. Check database exists:
+   python create_database.py
+
+3. Read detailed guide:
+   LOGIN_FIX_GUIDE.md
+
+4. Check .env file has:
+   DATABASE_URL=mysql+pymysql://root:@localhost:3306/case_management
+
+================================================================================

@@ -13,6 +13,9 @@ import { AdminPage } from './pages/AdminPage'
 import { UserDashboard } from './pages/UserDashboard'
 import { UserFileCasePage } from './pages/UserFileCasePage'
 import { UserCheckStatusPage } from './pages/UserCheckStatusPage'
+import { UserClassActionsPage } from './pages/UserClassActionsPage'
+import { CreateClassActionPage } from './pages/CreateClassActionPage'
+import { ClassActionDetailPage } from './pages/ClassActionDetailPage'
 import { JudgeDashboard } from './pages/JudgeDashboard'
 import { JudgeCasesPage } from './pages/JudgeCasesPage'
 import { JudgeAnalyticsPage } from './pages/JudgeAnalyticsPage'
@@ -50,6 +53,21 @@ function App() {
       <Route path='/user-check-status' element={
         <ProtectedRoute allowedRoles={['user']}>
           <UserCheckStatusPage />
+        </ProtectedRoute>
+      } />
+      <Route path='/class-actions' element={
+        <ProtectedRoute allowedRoles={['user']}>
+          <UserClassActionsPage />
+        </ProtectedRoute>
+      } />
+      <Route path='/create-class-action' element={
+        <ProtectedRoute allowedRoles={['user']}>
+          <CreateClassActionPage />
+        </ProtectedRoute>
+      } />
+      <Route path='/class-action/:id' element={
+        <ProtectedRoute allowedRoles={['user']}>
+          <ClassActionDetailPage />
         </ProtectedRoute>
       } />
       
